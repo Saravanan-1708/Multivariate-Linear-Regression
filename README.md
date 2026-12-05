@@ -5,95 +5,52 @@ To write a python program to implement multivariate linear regression and predic
 1.	Hardware – PCs
 2.	Anaconda – Python 3.7 Installation / Moodle-Code Runner
 ## Algorithm:
-### Step1
-<br>mport required libraries and load the dataset
+Step 1: Import the Pandas library and the required Linear Regression module from Scikit-learn.
 
-### Step2
-<br>Define the feature matrix � and target vector �.
+Step 2: Load the carsemission.csv dataset into a Pandas DataFrame.
 
+Step 3: Select Weight and Volume as independent variables and CO2 as the dependent variable.
 
+Step 4: Create a Multivariate Linear Regression model and train it using the selected independent and dependent variables.
 
-### Step3
-<br>Split the dataset into training and testing sets.
-
-
-
-### Step4
-<br>Create a Linear Regression model and train it using training data.
-
-
-
-### Step5
-<br>Predict outputs, evaluate the model, and plot the residual errors.
+Step 5: Display the regression coefficients and intercept. Predict the CO₂ emission for a vehicle with Weight = 3300 and Volume = 1300.
 
 ## Program:
 ```
 
-import matplotlib.pyplot as plt
-import numpy as np
-from sklearn import datasets, linear_model, metrics
+# Dataset Setup - Run this cell before starting the experiment
 
-# load the boston dataset
-diabetes = datasets.load_diabetes(return_X_y=False)
+import pandas as pd
 
-# defining feature matrix(X) and response vector(y)
-X = diabetes.data
-y = diabetes.target
+url = "https://raw.githubusercontent.com/arunpradeep-sec/Linear-Algebra-Lab/main/carsemission.csv"
 
-# splitting X and y into training and testing sets
-from sklearn.model_selection import train_test_split
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.4,
-                                                     random_state=1)
+df = pd.read_csv(url)
+df.to_csv("carsemission.csv", index=False)
 
-# create linear regression object
-reg = linear_model.LinearRegression()
+print("Dataset loaded successfully.")
 
-# train the model using the training sets
-reg.fit(X_train, y_train)
+```
 
-# regression coefficients
-print('Coefficients: ', reg.coef_)
-
-# variance score: 1 means perfect prediction
-print('Variance score: {}'.format(reg.score(X_test, y_test)))
-
-# plot for residual error
-
-## setting style
-plt.style.use('fivethirtyeight')
-
-## plotting residual errors in training data
-plt.scatter(reg.predict(X_train), reg.predict(X_train) - y_train,
-            color = "green", s = 10, label = 'Train data')
-
-## plotting residual errors in test data
-plt.scatter(reg.predict(X_test), reg.predict(X_test) - y_test,
-            color = "blue", s = 10, label = 'Test data')
-
-## plotting line for zero residual error
-plt.hlines(y = 0, xmin = 0, xmax = 50, linewidth = 2)
-
-## plotting legend
-plt.legend(loc = 'upper right')
-
-## plot title
-plt.title("Residual errors")
-
-## method call for showing the plot
-plt.show()
-
-
-
-
-
-
+```
+import pandas as pd
+from sklearn import linear_model
+df = pd.read_csv("carsemission.csv")
+X = df[['Weight', 'Volume']]
+y = df['CO2']
+regr = linear_model.LinearRegression()
+regr.fit(X, y)
+print('Coefficients:', regr.coef_)
+print('Intercept:', regr.intercept_)
+input_data = pd.DataFrame({'Weight': [3300], 'Volume': [1300]})
+predictedCO2 = regr.predict(input_data)
+print('Predicted CO2 for the corresponding weight and volume:', predictedCO2)
 
 
 
 ```
 ## Output:
 
-<img width="840" height="610" alt="image" src="https://github.com/user-attachments/assets/8c9ae12d-dc1b-41f7-b209-9eff231fc290" />
+<img width="823" height="321" alt="Screenshot 2026-12-05 113957" src="https://github.com/user-attachments/assets/354da43d-3182-42b7-ad9a-9ba320db0e5a" />
 
 
 ## Result
